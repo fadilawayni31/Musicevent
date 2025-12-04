@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Music Event - Penyedia Jasa Panggung & Acara Profesional</title>
+  <meta name="description" content="Super Music Event menyediakan layanan penyewaan panggung, sound system, lighting, dan manajemen acara untuk konser, pameran, dan event korporat." />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* === Reset & Global Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #ffffff;
+      background-color: #0f0c14;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #e11d48, #dc2626);
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+      text-align: center;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.5);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      position: relative;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #e11d48;
+      margin: 12px auto;
+      border-radius: 2px;
+    }
+
+    /* === Header & Navbar === */
+    header {
+      background: rgba(15, 12, 20, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #e11d48;
+      text-shadow: 0 0 5px #e11d48;
+      display: flex;
+      align-items: center;
+      z-index: 1001;
+    }
+    .logo i {
+      margin-right: 10px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links a {
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #e11d48;
+      transform: scale(1.05);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #e2e8f0;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* === Hero Section === */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 12, 20, 0.85) 0%, rgba(30, 27, 40, 0.9) 100%), url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 160px 0 100px;
+      text-align: center;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.6);
+      line-height: 1.2;
+    }
+    .hero h1 span {
+      color: #e11d48;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+      min-width: 120px;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e11d48;
+      margin-bottom: 5px;
+      text-shadow: 0 0 10px rgba(225, 29, 72, 0.3);
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* === About Section === */
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .about-text h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .about-text p {
+      margin-bottom: 20px;
+      color: #e2e8f0;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 25px 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(225, 29, 72, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e11d48;
+      font-size: 1rem;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      flex-shrink: 0;
+    }
+    .feature-text h4 {
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .feature-text p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .about-image {
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 2px solid #e11d48;
+      position: relative;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      min-height: 350px;
+    }
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* === Services Section === */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .service-card {
+      background: rgba(30, 27, 40, 0.7);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      border: 1px solid #334155;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.3);
+      border-color: #e11d48;
+      background: rgba(30, 27, 40, 0.9);
+    }
+    .service-icon {
+      font-size: 2.2rem;
+      color: #e11d48;
+      width: 60px;
+      height: 60px;
+      background: rgba(225, 29, 72, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+    }
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .service-card p {
+      color: #cbd5e1;
+      margin-bottom: 15px;
+      flex-grow: 1;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .service-features {
+      text-align: left;
+      margin-top: 15px;
+    }
+    .service-features li {
+      color: #94a3b8;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.85rem;
+    }
+    .service-features li::before {
+      content: "✓";
+      color: #e11d48;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* === Gallery Section === */
+    .gallery-section {
+      background: #0f0c14;
+      padding: 80px 0;
+    }
+    .gallery-title {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .gallery-subtitle {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+      border: 1px solid #334155;
+    }
+    .gallery-item:hover {
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+      border-color: #e11d48;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: white;
+      padding: 12px 15px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+      font-size: 0.9rem;
+    }
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+
+    /* === Why Choose Us Section === */
+    .why-us-section {
+      background: rgba(30, 27, 40, 0.5);
+      padding: 80px 0;
+    }
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+    .why-us-card {
+      background: rgba(15, 12, 20, 0.7);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #334155;
+      transition: all 0.3s;
+    }
+    .why-us-card:hover {
+      border-color: #e11d48;
+      transform: translateY(-5px);
+    }
+    .why-us-icon {
+      font-size: 2.2rem;
+      color: #e11d48;
+      margin-bottom: 15px;
+    }
+    .why-us-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .why-us-card p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* === Contact Section === */
+    .contact-section {
+      background: linear-gradient(135deg, #0f0c14 0%, #1e1b28 100%);
+      padding: 80px 0;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .contact-info {
+      background: rgba(30, 27, 40, 0.7);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .contact-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: #e11d48;
+    }
+    .contact-info p {
+      margin-bottom: 15px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .owner-profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0;
+      padding: 15px;
+      background: rgba(15, 12, 20, 0.5);
+      border-radius: 8px;
+      border-left: 3px solid #e11d48;
+    }
+    .owner-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #e11d48;
+      flex-shrink: 0;
+    }
+    .owner-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .owner-details h4 {
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .owner-details p {
+      color: #94a3b8;
+      margin: 0;
+      font-size: 0.85rem;
+    }
+    .contact-details {
+      margin-top: 20px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .contact-detail i {
+      width: 36px;
+      height: 36px;
+      background: rgba(225, 29, 72, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e11d48;
+      margin-right: 12px;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      flex-shrink: 0;
+    }
+    .contact-detail span {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .contact-form {
+      background: rgba(30, 27, 40, 0.7);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      background: rgba(15, 12, 20, 0.5);
+      color: white;
+      transition: all 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #e11d48;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    }
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* === Footer === */
+    footer {
+      background: #0f0c14;
+      color: white;
+      padding: 50px 0 20px;
+      border-top: 1px solid #334155;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    .footer-col h3 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      position: relative;
+      color: #e11d48;
+    }
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 35px;
+      height: 3px;
+      background: #e11d48;
+    }
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+    .footer-col ul li a {
+      color: #cbd5e1;
+      transition: color 0.3s;
+      font-size: 0.9rem;
+    }
+    .footer-col ul li a:hover {
+      color: #e11d48;
+    }
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #1e1b28;
+      border-radius: 50%;
+      color: white;
+      transition: background 0.3s, transform 0.2s;
+      border: 1px solid #334155;
+      font-size: 0.9rem;
+    }
+    .social-icons a:hover {
+      background: #e11d48;
+      transform: scale(1.1);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid #1e1b28;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .creator-credit {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      text-align: center;
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .creator-credit a {
+      color: #e11d48;
+      font-weight: 500;
+    }
+
+    /* === Responsive Media Queries === */
+    @media (max-width: 992px) {
+      .hero h1 { font-size: 2.4rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.8rem; }
+      .hero-stats { gap: 20px; }
+      .stat-item { min-width: 100px; }
+      .stat-number { font-size: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(15, 12, 20, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+        clip-path: circle(0% at 100% 0);
+        transition: clip-path 0.6s ease-in-out;
+        backdrop-filter: blur(5px);
+        z-index: 999;
+      }
+      .nav-links.active { clip-path: circle(150% at 100% 0); }
+      .nav-links a {
+        font-size: 1.4rem;
+        margin: 12px 0;
+        padding: 12px 24px;
+      }
+      .about-content {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .about-image { width: 100%; order: -1; }
+      .about-image img { min-height: 250px; }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+      .gallery-item { height: 200px; }
+      .hero { padding: 140px 0 80px; min-height: auto; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .section { padding: 60px 0; }
+      .about-features { grid-template-columns: 1fr; }
+      .owner-profile {
+        flex-direction: column;
+        text-align: center;
+      }
+      .owner-details h4 { font-size: 1rem; }
+      .btn { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 0.95rem; }
+      .section-title { font-size: 1.6rem; }
+      .gallery-item { height: 180px; }
+      .services-grid, .why-us-grid { grid-template-columns: 1fr; }
+      .service-card { padding: 20px; }
+      .hero-stats {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      .stat-item { min-width: 80px; }
+      .stat-number { font-size: 1.8rem; }
+      .contact-form { padding: 20px; }
+      .footer-content { grid-template-columns: 1fr; }
+      .copyright { flex-direction: column; text-align: center; }
+      .logo { font-size: 1.4rem; }
+      .btn { padding: 10px 20px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 1.6rem; }
+      .gallery-item { height: 160px; }
+      .stat-number { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo"><i class="fas fa-music"></i> Super Music Event</a>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#why-us">Keunggulan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home" data-aos="fade-up">
+    <div class="container hero-content">
+      <h1 data-aos="fade-up" data-aos-delay="100">Mewujudkan <span>Acara Impian</span> Anda Dengan Panggung Spektakuler</h1>
+      <p data-aos="fade-up" data-aos-delay="200">Kami adalah mitra terpercaya dalam penyelenggaraan acara besar di seluruh Indonesia. Dengan tim profesional dan peralatan canggih, kami siap mewujudkan visi acara Anda menjadi kenyataan.</p>
+      <a href="#contact" class="btn" data-aos="fade-up" data-aos-delay="300">Konsultasi Acara Gratis</a>
+      <div class="hero-stats">
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Acara Sukses</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="450">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Kota di Indonesia</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="500">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Kepuasan Klien</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="550">
+          <div class="stat-number">7 Tahun</div>
+          <div class="stat-label">Pengalaman</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Tentang Kami</h2>
+      <div class="about-content">
+        <div class="about-text" data-aos="fade-right">
+          <h2>Super Music Event: Spesialis Panggung & Event Management</h2>
+          <p>Sejak 2018, kami telah menjadi mitra terpercaya bagi ratusan perusahaan, organisasi, dan individu dalam menyelenggarakan acara yang tak terlupakan. Dengan fokus pada kualitas, ketepatan waktu, dan kreativitas, kami mengubah konsep menjadi pengalaman nyata.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="feature-text">
+                <h4>Profesional Bersertifikat</h4>
+                <p>Tim teknis bersertifikasi</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="feature-text">
+                <h4>Garansi Peralatan</h4>
+                <p>Peralatan terawat & bergaransi</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-clock"></i></div>
+              <div class="feature-text">
+                <h4>24/7 Support</h4>
+                <p>Dukungan penuh selama acara</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="feature-text">
+                <h4>Jangkauan Nasional</h4>
+                <p>Melayani seluruh Indonesia</p>
+              </div>
+            </div>
+          </div>
+          <p>Kami memahami bahwa setiap acara memiliki karakteristik unik. Oleh karena itu, kami menyediakan solusi yang disesuaikan dengan kebutuhan, anggaran, dan visi kreatif Anda. Dari perencanaan hingga eksekusi, kami hadir untuk memastikan kesuksesan acara Anda.</p>
+          <a href="#services" class="btn" data-aos="fade-up">Lihat Layanan Kami</a>
+        </div>
+        <div class="about-image" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team Super Music Event" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Layanan Profesional Kami</h2>
+      <div class="services-grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-icon"><i class="fas fa-music"></i></div>
+          <h3>Rental Panggung & Sound System</h3>
+          <p>Panggung custom ukuran, sound system profesional, dan lighting yang bisa disesuaikan dengan tema acara Anda.</p>
+          <ul class="service-features">
+            <li>Panggung custom 3x3m hingga 20x10m</li>
+            <li>Sound system line array & speaker monitor</li>
+            <li>Lighting LED, moving head, laser</li>
+            <li>Canopy & tenda untuk outdoor event</li>
+            <li>Backdrop & dekorasi panggung</li>
+          </ul>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <h3>Event Management</h3>
+          <p>Perencanaan, koordinasi, dan pelaksanaan acara dari awal hingga akhir. Tim kami akan memastikan semuanya berjalan lancar.</p>
+          <ul class="service-features">
+            <li>Konsep & perencanaan acara</li>
+            <li>Koordinasi vendor & talent</li>
+            <li>Manajemen anggaran & timeline</li>
+            <li>MC & moderator profesional</li>
+            <li>Laporan & evaluasi pasca acara</li>
+          </ul>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Desain & Dekorasi</h3>
+          <p>Dekorasi panggung, backdrop, dan area tamu yang menarik dan sesuai dengan identitas brand atau tema acara Anda.</p>
+          <ul class="service-features">
+            <li>Desain konseptual & 3D rendering</li>
+            <li>Dekorasi indoor & outdoor</li>
+            <li>Backdrop custom & photo booth</li>
+            <li>Stage design & set construction</li>
+            <li>Penerangan artistik & efek khusus</li>
+          </ul>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="service-icon"><i class="fas fa-video"></i></div>
+          <h3>Audio Visual & Multimedia</h3>
+          <p>Solusi lengkap untuk kebutuhan audio visual, proyeksi, LED wall, dan konten multimedia untuk mendukung acara Anda.</p>
+          <ul class="service-features">
+            <li>LED wall & video projection</li>
+            <li>Live streaming & recording</li>
+            <li>Motion graphic & visual content</li>
+            <li>Video mapping & 3D projection</li>
+            <li>Simultaneous interpretation system</li>
+          </ul>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-icon"><i class="fas fa-truck"></i></div>
+          <h3>Logistik & Operasional</h3>
+          <p>Pengaturan logistik, transportasi peralatan, dan manajemen operasional untuk memastikan kelancaran acara.</p>
+          <ul class="service-features">
+            <li>Transportasi & pengiriman alat</li>
+            <li>Setup & instalasi profesional</li>
+            <li>Manajemen kru & tenaga teknis</li>
+            <li>Keamanan & crowd control</li>
+            <li>Cleaning service pasca acara</li>
+          </ul>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="350">
+          <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+          <h3>Konsultasi & Perencanaan</h3>
+          <p>Konsultasi gratis untuk merencanakan acara Anda, termasuk anggaran, konsep, dan strategi kesuksesan acara.</p>
+          <ul class="service-features">
+            <li>Konsultasi konsep & anggaran</li>
+            <li>Site survey & venue assessment</li>
+            <li>Risk assessment & contingency plan</li>
+            <li>Permit & perizinan acara</li>
+            <li>Post-event analysis & reporting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="gallery-title" data-aos="fade-up">Galeri Acara Kami</h2>
+      <p class="gallery-subtitle" data-aos="fade-up" data-aos-delay="100">Lihat hasil kerja kami di berbagai acara — dari konser malam hari, event outdoor, hingga launching produk di pusat perbelanjaan.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+          <img src="djarum malam.jpeg" alt="Soccer Battle 2019 Entrance" />
+          <div class="gallery-caption">Soccer Battle 2019 — Entrance Area</div>
+        </div>
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+          <img src="djarum.jpeg" alt="Super Music Stage Performance" />
+          <div class="gallery-caption">Super Music Stage — Konser Malam Hari</div>
+        </div>
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="250">
+          <img src="outdoor.jpeg" alt="Forest Stage Setup" />
+          <div class="gallery-caption">Stage di Hutan — Setup Outdoor</div>
+        </div>
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+          <img src="pjajaran.jpeg" alt="OPPO Lucky Draw Event" />
+          <div class="gallery-caption">OPPO Lucky Draw — Launching Produk</div>
+        </div>
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+          <img src="panggung.jpeg" alt="Super Friends Festival Stage" />
+          <div class="gallery-caption">Super Friends Festival — Stage Outdoor</div>
+        </div>
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+          <img src="malam.jpeg" alt="Concert Stage with Crowd" />
+          <div class="gallery-caption">Konser Musik Live — Panggung Utama</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section why-us-section" id="why-us">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Mengapa Memilih Kami?</h2>
+      <div class="why-us-grid">
+        <div class="why-us-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="why-us-icon"><i class="fas fa-award"></i></div>
+          <h3>Bersertifikasi & Profesional</h3>
+          <p>Tim teknis bersertifikasi dengan pengalaman luas di berbagai jenis acara besar.</p>
+        </div>
+        <div class="why-us-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="why-us-icon"><i class="fas fa-cogs"></i></div>
+          <h3>Peralatan Terbaru</h3>
+          <p>Menggunakan peralatan terbaru dengan teknologi canggih untuk hasil optimal.</p>
+        </div>
+        <div class="why-us-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="why-us-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Komitmen Kerjasama</h3>
+          <p>Fokus pada kemitraan jangka panjang dengan komunikasi transparan.</p>
+        </div>
+        <div class="why-us-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="why-us-icon"><i class="fas fa-headset"></i></div>
+          <h3>Dukungan 24/7</h3>
+          <p>Tim support siap membantu kapan saja sebelum, selama, dan setelah acara.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Hubungi Kami</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info" data-aos="fade-right">
+          <h3>Mari Bekerjasama</h3>
+          <p>Kami siap membantu mewujudkan acara impian Anda. Hubungi kami untuk konsultasi gratis dan penawaran terbaik.</p>
+          <div class="owner-profile">
+            <div class="owner-photo">
+              <img src="pakiyan.jpeg" alt="Owner Super Music Event" />
+            </div>
+            <div class="owner-details">
+              <h4>Risdiyan</h4>
+              <p>Founder & CEO</p>
+              <p>Pengalaman 15+ tahun di industri event organizer</p>
+            </div>
+          </div>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Banjar Patroman, Indonesia - Jangkauan Nasional</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-phone"></i>
+              <span>+62 853-5322-2333 (WhatsApp/Call)</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-envelope"></i>
+              <span>info@supermusicevent.co.id</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-clock"></i>
+              <span>Senin - Sabtu: 08:00 - 22:00 WIB</span>
+            </div>
+          </div>
+          <h3 style="margin-top: 25px;">Tipe Acara yang Kami Tangani</h3>
+          <p>Konser Musik • Festival • Seminar & Konferensi • Launching Produk • Pernikahan • Acara Korporat • Pameran • Tour • Acara Olahraga • Charity Event</p>
+        </div>
+        <div class="contact-form" data-aos="fade-left">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Nama Lengkap *</label>
+              <input type="text" id="name" required placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="form-group">
+              <label for="company">Perusahaan/Organisasi</label>
+              <input type="text" id="company" placeholder="Nama perusahaan (jika ada)" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" required placeholder="contoh@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Nomor Telepon/WhatsApp *</label>
+              <input type="tel" id="phone" required placeholder="+62 812 XXXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label for="event-type">Jenis Acara *</label>
+              <select id="event-type" required>
+                <option value="">Pilih jenis acara</option>
+                <option value="concert">Konser Musik</option>
+                <option value="festival">Festival</option>
+                <option value="seminar">Seminar/Konferensi</option>
+                <option value="product-launch">Launching Produk</option>
+                <option value="wedding">Pernikahan</option>
+                <option value="corporate">Acara Korporat</option>
+                <option value="exhibition">Pameran</option>
+                <option value="other">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="event-date">Tanggal Acara (Perkiraan)</label>
+              <input type="date" id="event-date" />
+            </div>
+            <div class="form-group">
+              <label for="message">Detail Kebutuhan Acara *</label>
+              <textarea id="message" required placeholder="Ceritakan kebutuhan acara Anda: jenis acara, jumlah peserta, lokasi, kebutuhan khusus..."></textarea>
+            </div>
+            <button type="submit" class="btn">Kirim Permintaan Penawaran</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3>Super Music Event</h3>
+          <p>Penyedia jasa panggung, sound system, dan event management profesional untuk acara Anda. Berpengalaman sejak 2018 dengan ratusan acara sukses di seluruh Indonesia.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Layanan</h3>
+          <ul>
+            <li><a href="#services">Rental Panggung</a></li>
+            <li><a href="#services">Sound & Lighting</a></li>
+            <li><a href="#services">Event Management</a></li>
+            <li><a href="#services">Dekorasi Acara</a></li>
+            <li><a href="#services">Audio Visual</a></li>
+            <li><a href="#services">Logistik & Operasional</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Perusahaan</h3>
+          <ul>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#gallery">Portfolio</a></li>
+            <li><a href="#why-us">Keunggulan</a></li>
+            <li><a href="#contact">Kontak</a></li>
+            <li><a href="#contact">Karir</a></li>
+            <li><a href="#contact">Blog/Artikel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kontak</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> Banjar Patroman, Indonesia</li>
+            <li><i class="fas fa-phone"></i> +62 853-5322-2333</li>
+            <li><i class="fas fa-envelope"></i> info@supermusicevent.co.id</li>
+            <li><i class="fas fa-clock"></i> 08:00 - 22:00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <div>&copy; 2025 Super Music Event. Semua hak dilindungi.</div>
+        <div><a href="#" style="color: #e11d48;">Kebijakan Privasi</a> | <a href="#" style="color: #e11d48;">Syarat & Ketentuan</a></div>
+      </div>
+      <div class="creator-credit">
+        Website dikembangkan oleh <a href="#" target="_blank">Akbar Al Fadillah</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS & JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        alert(`Terima kasih ${name}! Permintaan penawaran Anda telah terkirim. Kami akan menghubungi Anda di ${phone} dalam 1x24 jam.`);
+        this.reset();
+      });
+    }
+
+    const eventDateInput = document.getElementById('event-date');
+    if (eventDateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      eventDateInput.min = today;
+    }
+
+    function animateStats() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const statsSection = document.querySelector('.hero');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            statNumbers.forEach(stat => {
+              const targetText = stat.textContent;
+              const target = parseInt(targetText);
+              let current = 0;
+              const increment = target / 30;
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(timer);
+                  stat.textContent = targetText;
+                } else {
+                  stat.textContent = Math.floor(current) + (targetText.includes('%') ? '%' : '+');
+                }
+              }, 40);
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      if (statsSection) observer.observe(statsSection);
+    }
+    window.addEventListener('load', animateStats);
+
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.5)';
+      } else {
+        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.5)';
+      }
+    });
+  </script>
+</body>
+</html>
